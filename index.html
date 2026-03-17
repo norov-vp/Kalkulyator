@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#1c1c1c;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+min-height:100vh;
+padding:10px;
+}
+
+.container{
+width:min(380px,95vw);
+background:#000;
+border-radius:40px;
+padding:20px;
+}
+
+#display{
+width:100%;
+height:clamp(110px,25vw,160px);
+color:white;
+font-size:clamp(40px,10vw,72px);
+font-weight:300;
+display:flex;
+align-items:flex-end;
+justify-content:flex-end;
+padding:10px;
+overflow:hidden;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+
+.buttons button{
+height:clamp(60px,18vw,78px);
+border-radius:50%;
+border:none;
+font-size:clamp(20px,5vw,30px);
+cursor:pointer;
+transition:0.15s;
+}
+
+.raqam{
+background:#333333;
+color:white;
+}
+
+.amal{
+background:#ff9f0a;
+color:white;
+}
+
+#tozala,
+.buttons button:nth-child(2),
+.buttons button:nth-child(3){
+background:#a5a5a5;
+color:black;
+}
+
+#teng{
+background:#ff9f0a;
+color:white;
+}
+
+.buttons button:hover{
+filter:brightness(1.2);
+}
+
+.buttons button:active{
+transform:scale(0.92);
+}
+
+.buttons button:nth-child(17){
+grid-column:span 2;
+border-radius:50px;
+text-align:left;
+padding-left:28px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="display">0</div>
+
+<div class="buttons">
+<button id="tozala">AC</button>
+<button>-/+</button>
+<button>%</button>
+<button class="amal">/</button>
+
+<button class="raqam">7</button>
+<button class="raqam">8</button>
+<button class="raqam">9</button>
+<button class="amal">*</button>
+
+<button class="raqam">4</button>
+<button class="raqam">5</button>
+<button class="raqam">6</button>
+<button class="amal">-</button>
+
+<button class="raqam">1</button>
+<button class="raqam">2</button>
+<button class="raqam">3</button>
+<button class="amal">+</button>
+
+<button class="raqam">0</button>
+<button class="raqam">.</button>
+<button id="teng">=</button>
+</div>
+
+</div>
+
+<script>
+
+let display=document.getElementById('display')
+let raqamlar=document.getElementsByClassName('raqam')
+let amallar=document.getElementsByClassName('amal')
+let teng=document.getElementById('teng')
+let tozala=document.getElementById('tozala')
+
+function printDisplay(matn){
+if(display.textContent==0){
+display.textContent=matn
+}else{
+display.textContent+=matn
+}
+}
+
+function hisobla(){
+display.textContent=eval(display.textContent)
+}
+
+teng.addEventListener('click',hisobla)
+
+tozala.addEventListener('click',()=>display.textContent='0')
+
+for(let i=0;i<raqamlar.length;i++){
+raqamlar[i].addEventListener('click',()=>printDisplay(raqamlar[i].textContent))
+}
+
+for(let i=0;i<amallar.length;i++){
+amallar[i].addEventListener('click',()=>printDisplay(amallar[i].textContent))
+}
+
+</script>
+
+</body>
+</html>
